@@ -1,0 +1,41 @@
+{
+  "organization": "Example Organization",
+  "backup_sets": [
+    {
+      "id": "backup-set-1",
+      "criticality": "critical",
+      "immutable_storage": false,
+      "air_gapped_copy": false,
+      "separate_credentials": false,
+      "retention_lock_days": false,
+      "restore_tested_90d": false,
+      "encryption_at_rest": false,
+      "deletion_alerting": false,
+      "recovery_time_documented": false
+    },
+    {
+      "id": "backup-set-2",
+      "criticality": "high",
+      "immutable_storage": false,
+      "air_gapped_copy": false,
+      "separate_credentials": false,
+      "retention_lock_days": false,
+      "restore_tested_90d": false,
+      "encryption_at_rest": false,
+      "deletion_alerting": false,
+      "recovery_time_documented": false
+    },
+    {
+      "id": "backup-set-3",
+      "criticality": "medium",
+      "immutable_storage": false,
+      "air_gapped_copy": false,
+      "separate_credentials": false,
+      "retention_lock_days": false,
+      "restore_tested_90d": false,
+      "encryption_at_rest": false,
+      "deletion_alerting": false,
+      "recovery_time_documented": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+severity,subject,finding_id,title,detail,fix,score,grade,verdict
+critical,backup-set-1,immutable_storage,Backups are not immutable,Writable backups can be encrypted or deleted by the same ransomware that hits production.,Enable object-lock / WORM immutability for at least one full backup generation.,46.9,D,UNGUARDED
+critical,backup-set-2,air_gapped_copy,No air-gapped or offline copy,An always-online backup is reachable from a compromised network.,Keep one offline or logically air-gapped copy on a rotating schedule.,46.9,D,UNGUARDED
+critical,backup-set-3,immutable_storage,Backups are not immutable,Writable backups can be encrypted or deleted by the same ransomware that hits production.,Enable object-lock / WORM immutability for at least one full backup generation.,46.9,D,UNGUARDED
+high,backup-set-1,restore_tested_90d,Restore not tested in 90 days,"Untested backups fail during the incident, not before it.",Run and record a full restore test at least quarterly.,46.9,D,UNGUARDED
+high,backup-set-1,separate_credentials,Backup credentials are not separate,Domain-admin compromise then deletes production and backups in one move.,"Use separate backup-only credentials with MFA, never domain admin.",46.9,D,UNGUARDED
+high,backup-set-2,retention_lock_days,Retention lock is missing or too short,"Short locks let slow, dwell-time ransomware outlive every clean copy.","Lock retention beyond your detection dwell time, at least 30 days.",46.9,D,UNGUARDED
+high,backup-set-3,restore_tested_90d,Restore not tested in 90 days,"Untested backups fail during the incident, not before it.",Run and record a full restore test at least quarterly.,46.9,D,UNGUARDED
+high,backup-set-3,separate_credentials,Backup credentials are not separate,Domain-admin compromise then deletes production and backups in one move.,"Use separate backup-only credentials with MFA, never domain admin.",46.9,D,UNGUARDED
+medium,backup-set-1,deletion_alerting,No deletion or mass-change alerting,Silent backup deletion is discovered only at restore time.,"Alert on deletion, retention shortening and mass-change events.",46.9,D,UNGUARDED
+medium,backup-set-2,encryption_at_rest,Backups not encrypted at rest,Stolen backup media becomes a double-extortion leak.,Encrypt backups with keys stored separately from the backup platform.,46.9,D,UNGUARDED
+medium,backup-set-3,deletion_alerting,No deletion or mass-change alerting,Silent backup deletion is discovered only at restore time.,"Alert on deletion, retention shortening and mass-change events.",46.9,D,UNGUARDED
+low,backup-set-2,recovery_time_documented,Recovery time not documented,Nobody knows whether restore fits the business tolerance.,Document and rehearse RTO/RPO per backup set.,46.9,D,UNGUARDED

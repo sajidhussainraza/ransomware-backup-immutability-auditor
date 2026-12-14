@@ -1,0 +1,50 @@
+Ransomware Backup Immutability Auditor
+======================================
+Organization: Example Organization
+Score: 46.9/100  Grade: D  Verdict: UNGUARDED
+Items assessed: 3  Findings: 12
+
+Item scores:
+  - backup-set-1: 42.0/100 (critical)
+  - backup-set-2: 58.0/100 (high)
+  - backup-set-3: 42.0/100 (medium)
+
+Findings (most severe first):
+[CRITICAL] backup-set-1: Backups are not immutable
+  Writable backups can be encrypted or deleted by the same ransomware that hits production.
+  Fix: Enable object-lock / WORM immutability for at least one full backup generation.
+[CRITICAL] backup-set-2: No air-gapped or offline copy
+  An always-online backup is reachable from a compromised network.
+  Fix: Keep one offline or logically air-gapped copy on a rotating schedule.
+[CRITICAL] backup-set-3: Backups are not immutable
+  Writable backups can be encrypted or deleted by the same ransomware that hits production.
+  Fix: Enable object-lock / WORM immutability for at least one full backup generation.
+[HIGH] backup-set-1: Restore not tested in 90 days
+  Untested backups fail during the incident, not before it.
+  Fix: Run and record a full restore test at least quarterly.
+[HIGH] backup-set-1: Backup credentials are not separate
+  Domain-admin compromise then deletes production and backups in one move.
+  Fix: Use separate backup-only credentials with MFA, never domain admin.
+[HIGH] backup-set-2: Retention lock is missing or too short
+  Short locks let slow, dwell-time ransomware outlive every clean copy.
+  Fix: Lock retention beyond your detection dwell time, at least 30 days.
+[HIGH] backup-set-3: Restore not tested in 90 days
+  Untested backups fail during the incident, not before it.
+  Fix: Run and record a full restore test at least quarterly.
+[HIGH] backup-set-3: Backup credentials are not separate
+  Domain-admin compromise then deletes production and backups in one move.
+  Fix: Use separate backup-only credentials with MFA, never domain admin.
+[MEDIUM] backup-set-1: No deletion or mass-change alerting
+  Silent backup deletion is discovered only at restore time.
+  Fix: Alert on deletion, retention shortening and mass-change events.
+[MEDIUM] backup-set-2: Backups not encrypted at rest
+  Stolen backup media becomes a double-extortion leak.
+  Fix: Encrypt backups with keys stored separately from the backup platform.
+[MEDIUM] backup-set-3: No deletion or mass-change alerting
+  Silent backup deletion is discovered only at restore time.
+  Fix: Alert on deletion, retention shortening and mass-change events.
+[LOW] backup-set-2: Recovery time not documented
+  Nobody knows whether restore fits the business tolerance.
+  Fix: Document and rehearse RTO/RPO per backup set.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.

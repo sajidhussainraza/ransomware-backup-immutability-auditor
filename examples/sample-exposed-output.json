@@ -1,0 +1,125 @@
+{
+  "tool": "ransomware-backup-immutability-auditor",
+  "version": "1.0.0",
+  "title": "Ransomware Backup Immutability Auditor",
+  "organization": "Example Organization",
+  "score": 46.9,
+  "grade": "D",
+  "verdict": "UNGUARDED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "backup-set-1",
+      "score": 42.0,
+      "label": "critical"
+    },
+    {
+      "id": "backup-set-2",
+      "score": 58.0,
+      "label": "high"
+    },
+    {
+      "id": "backup-set-3",
+      "score": 42.0,
+      "label": "medium"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "subject": "backup-set-1",
+      "id": "immutable_storage",
+      "title": "Backups are not immutable",
+      "detail": "Writable backups can be encrypted or deleted by the same ransomware that hits production.",
+      "fix": "Enable object-lock / WORM immutability for at least one full backup generation."
+    },
+    {
+      "severity": "critical",
+      "subject": "backup-set-2",
+      "id": "air_gapped_copy",
+      "title": "No air-gapped or offline copy",
+      "detail": "An always-online backup is reachable from a compromised network.",
+      "fix": "Keep one offline or logically air-gapped copy on a rotating schedule."
+    },
+    {
+      "severity": "critical",
+      "subject": "backup-set-3",
+      "id": "immutable_storage",
+      "title": "Backups are not immutable",
+      "detail": "Writable backups can be encrypted or deleted by the same ransomware that hits production.",
+      "fix": "Enable object-lock / WORM immutability for at least one full backup generation."
+    },
+    {
+      "severity": "high",
+      "subject": "backup-set-1",
+      "id": "restore_tested_90d",
+      "title": "Restore not tested in 90 days",
+      "detail": "Untested backups fail during the incident, not before it.",
+      "fix": "Run and record a full restore test at least quarterly."
+    },
+    {
+      "severity": "high",
+      "subject": "backup-set-1",
+      "id": "separate_credentials",
+      "title": "Backup credentials are not separate",
+      "detail": "Domain-admin compromise then deletes production and backups in one move.",
+      "fix": "Use separate backup-only credentials with MFA, never domain admin."
+    },
+    {
+      "severity": "high",
+      "subject": "backup-set-2",
+      "id": "retention_lock_days",
+      "title": "Retention lock is missing or too short",
+      "detail": "Short locks let slow, dwell-time ransomware outlive every clean copy.",
+      "fix": "Lock retention beyond your detection dwell time, at least 30 days."
+    },
+    {
+      "severity": "high",
+      "subject": "backup-set-3",
+      "id": "restore_tested_90d",
+      "title": "Restore not tested in 90 days",
+      "detail": "Untested backups fail during the incident, not before it.",
+      "fix": "Run and record a full restore test at least quarterly."
+    },
+    {
+      "severity": "high",
+      "subject": "backup-set-3",
+      "id": "separate_credentials",
+      "title": "Backup credentials are not separate",
+      "detail": "Domain-admin compromise then deletes production and backups in one move.",
+      "fix": "Use separate backup-only credentials with MFA, never domain admin."
+    },
+    {
+      "severity": "medium",
+      "subject": "backup-set-1",
+      "id": "deletion_alerting",
+      "title": "No deletion or mass-change alerting",
+      "detail": "Silent backup deletion is discovered only at restore time.",
+      "fix": "Alert on deletion, retention shortening and mass-change events."
+    },
+    {
+      "severity": "medium",
+      "subject": "backup-set-2",
+      "id": "encryption_at_rest",
+      "title": "Backups not encrypted at rest",
+      "detail": "Stolen backup media becomes a double-extortion leak.",
+      "fix": "Encrypt backups with keys stored separately from the backup platform."
+    },
+    {
+      "severity": "medium",
+      "subject": "backup-set-3",
+      "id": "deletion_alerting",
+      "title": "No deletion or mass-change alerting",
+      "detail": "Silent backup deletion is discovered only at restore time.",
+      "fix": "Alert on deletion, retention shortening and mass-change events."
+    },
+    {
+      "severity": "low",
+      "subject": "backup-set-2",
+      "id": "recovery_time_documented",
+      "title": "Recovery time not documented",
+      "detail": "Nobody knows whether restore fits the business tolerance.",
+      "fix": "Document and rehearse RTO/RPO per backup set."
+    }
+  ]
+}

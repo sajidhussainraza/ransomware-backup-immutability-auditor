@@ -1,0 +1,28 @@
+{
+  "tool": "ransomware-backup-immutability-auditor",
+  "version": "1.0.0",
+  "title": "Ransomware Backup Immutability Auditor",
+  "organization": "Example Organization",
+  "score": 100.0,
+  "grade": "A",
+  "verdict": "HARDENED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "backup-set-1",
+      "score": 100.0,
+      "label": "critical"
+    },
+    {
+      "id": "backup-set-2",
+      "score": 100.0,
+      "label": "high"
+    },
+    {
+      "id": "backup-set-3",
+      "score": 100.0,
+      "label": "medium"
+    }
+  ],
+  "findings": []
+}
